@@ -1,0 +1,243 @@
+<!DOCTYPE html><html lang="id"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Aplikasi Ujian &amp; Kuis Luring</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'royal-blue': '#2563EB',
+        'on-royal-blue': '#FFFFFF',
+        'dark-slate': '#1E293B',
+        'on-dark-slate': '#FFFFFF',
+        'window-bg': '#F3F4F6',
+        'on-window-bg': '#1E293B',
+        'widget-border': '#D1D5DB',
+        'primary-tint': '#EEF0FF',
+        'on-primary-tint': '#002A78',
+        'primary-badge-border': '#B4C5FF',
+        'slate-tint': '#ECF1FF',
+        'on-slate-tint': '#111C2D',
+        'slate-badge-border': '#BCC7DE',
+        'light-primary': '#2563EB',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#EEF0FF',
+        'light-on-primary-container': '#002A78',
+        'light-secondary': '#1E293B',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#ECF1FF',
+        'light-on-secondary-container': '#111C2D',
+        'light-surface': '#FFFFFF',
+        'light-surface-container-low': '#F3F4F6',
+        'light-surface-container': '#EBF1FF',
+        'light-on-surface': '#1E293B',
+        'light-on-surface-variant': '#404754',
+        'light-on-surface-muted': '#585F6C',
+        'light-outline': '#D1D5DB',
+        'light-outline-strong': '#8A91A0',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'dark-primary': '#618BFF',
+        'dark-on-primary': '#00174B',
+        'dark-primary-container': '#002A78',
+        'dark-on-primary-container': '#DBE1FF',
+        'dark-secondary': '#BCC7DE',
+        'dark-on-secondary': '#111C2D',
+        'dark-secondary-container': '#263143',
+        'dark-on-secondary-container': '#D8E3FB',
+        'dark-surface': '#151C27',
+        'dark-surface-container-low': '#111C2D',
+        'dark-surface-container': '#263143',
+        'dark-on-surface': '#FDFBFF',
+        'dark-on-surface-variant': '#C0C7D6',
+        'dark-on-surface-muted': '#8A91A0',
+        'dark-outline': '#3C475A',
+        'dark-outline-strong': '#545F73',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'md': '6px',
+        'DEFAULT': '8px',
+        'lg': '12px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'card-pad': '28px',
+        'section': '36px',
+        'page-margin': '32px',
+      },
+      fontFamily: {
+        'display': ['"Alata"', 'sans-serif'],
+        'headline': ['"Alata"', 'sans-serif'],
+        'title': ['"Instrument Sans"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+        'mono': ['"Spline Sans Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '400' }],
+        'display-lg-mobile': ['28px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '400' }],
+        'headline-lg': ['28px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '400' }],
+        'headline-md': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'mono-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'surface-enter': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'ease-out',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Alata&amp;family=Instrument+Sans:wght@400;500;600;700&amp;family=Spline+Sans+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-window-bg text-on-window-bg font-body antialiased">
+
+  <div class="min-h-[1024px] w-full bg-window-bg flex flex-col items-center justify-center px-page-margin py-section" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <main class="w-full max-w-4xl flex flex-col gap-section">
+
+      <!-- Centered Application Header -->
+      <header class="flex flex-col items-center text-center gap-gutter-sm">
+        <h1 class="font-headline text-display-lg text-dark-slate text-balance" data-design-text-token="display-lg">
+          Aplikasi Ujian &amp; Kuis Luring
+        </h1>
+        <p class="font-body text-body-lg text-light-on-surface-variant text-pretty" data-design-text-token="body-lg">
+          Sistem Evaluasi Terpadu Berbasis Desktop
+        </p>
+      </header>
+
+      <!-- Dual-Role Entry Cards Grid -->
+      <section aria-label="Pilihan Masuk Aplikasi" class="grid grid-cols-1 md:grid-cols-2 gap-gutter-lg items-stretch">
+
+        <!-- Left Card: Peserta Ujian -->
+        <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="bg-light-surface border border-widget-border rounded p-card-pad flex flex-col justify-between gap-gutter-lg h-full">
+          <div class="flex flex-col gap-gutter-lg">
+            <header class="flex flex-col items-start gap-gutter-sm pb-gutter-md border-b border-widget-border">
+              <!-- COMPONENT: badge-status-primary -->
+              <h2 class="font-title text-title-lg text-dark-slate" data-design-text-token="title-lg">
+                Masuk sebagai Peserta Ujian
+              </h2>
+            </header>
+
+            <form id="student-login-form" class="flex flex-col gap-gutter-md" novalidate>
+              <!-- COMPONENT: input-field-text -->
+              <label data-component-id="input-field-text" data-component-type="input-field" data-component-variant="text" class="flex flex-col gap-gutter-xs">
+                <span class="font-label text-label-md text-light-on-surface" data-design-text-token="label-md">Nama Lengkap</span>
+                <input id="student-name" name="namaLengkap" type="text" required placeholder="Masukkan nama mahasiswa" class="w-full px-3 py-2.5 bg-light-surface border border-widget-border rounded-md font-body text-body-md text-light-on-surface placeholder:text-light-on-surface-muted focus:border-royal-blue focus:ring-1 focus:ring-royal-blue focus:outline-none transition-colors duration-state-change ease-state-change">
+              </label>
+
+              <!-- COMPONENT: input-field-text -->
+              <label data-component-id="input-field-text" data-component-type="input-field" data-component-variant="text" class="flex flex-col gap-gutter-xs">
+                <span class="font-label text-label-md text-light-on-surface" data-design-text-token="label-md">NIM</span>
+                <input id="student-nim" name="nim" type="text" inputmode="numeric" required placeholder="Masukkan nomor induk" class="w-full px-3 py-2.5 bg-light-surface border border-widget-border rounded-md font-body text-body-md text-light-on-surface placeholder:text-light-on-surface-muted tabular-nums focus:border-royal-blue focus:ring-1 focus:ring-royal-blue focus:outline-none transition-colors duration-state-change ease-state-change">
+              </label>
+
+              
+
+          <footer>
+            <!-- COMPONENT: button-primary -->
+            <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="submit" form="student-login-form" class="w-full inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-3 bg-royal-blue text-on-royal-blue rounded-md font-label text-label-lg transition-colors duration-state-change ease-state-change hover:bg-light-on-primary-container focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-royal-blue active:bg-light-on-primary-container">
+              <span data-design-text-token="label-lg">Mulai Ujian</span>
+            </button>
+          </footer>
+        </article>
+
+        <!-- Right Card: Pembuat Soal -->
+        <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="bg-light-surface border border-widget-border rounded p-card-pad flex flex-col justify-between gap-gutter-lg h-full">
+          <div class="flex flex-col gap-gutter-lg">
+            <header class="flex flex-col items-start gap-gutter-sm pb-gutter-md border-b border-widget-border">
+              <!-- COMPONENT: badge-status-slate -->
+              <h2 class="font-title text-title-lg text-dark-slate" data-design-text-token="title-lg">
+                Masuk sebagai Pembuat Soal
+              </h2>
+            </header>
+
+            <form id="admin-login-form" class="flex flex-col gap-gutter-md" novalidate>
+              <p class="font-body text-body-md text-light-on-surface-variant text-pretty" data-design-text-token="body-md">
+                Akses khusus dosen atau asisten untuk mengelola bank soal dan rekap nilai
+              </p>
+
+              <!-- COMPONENT: input-field-password -->
+              <label data-component-id="input-field-password" data-component-type="input-field" data-component-variant="password" class="flex flex-col gap-gutter-xs">
+                <span class="font-label text-label-md text-light-on-surface" data-design-text-token="label-md">Password Admin</span>
+                <div class="relative flex items-center">
+                  <input id="admin-password" name="passwordAdmin" type="password" required placeholder="••••••••" autocomplete="current-password" class="w-full pl-3 pr-10 py-2.5 bg-light-surface border border-widget-border rounded-md font-body text-body-md text-light-on-surface placeholder:text-light-on-surface-muted focus:border-dark-slate focus:ring-1 focus:ring-dark-slate focus:outline-none transition-colors duration-state-change ease-state-change">
+                  <!-- COMPONENT: button-icon -->
+                  <button id="toggle-password" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Tampilkan password admin" class="absolute right-1.5 inline-flex items-center justify-center p-1.5 rounded-sm text-light-on-surface-muted hover:bg-window-bg hover:text-light-on-surface focus-visible:outline focus-visible:outline-2 focus-visible:outline-dark-slate transition-colors duration-state-change ease-state-change">
+                    <span id="toggle-password-icon" class="material-symbols-outlined text-[18px]" aria-hidden="true">visibility</span>
+                  </button>
+                </div>
+              </label>
+            </form>
+          </div>
+
+          <footer>
+            <!-- COMPONENT: button-secondary -->
+            <button data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="submit" form="admin-login-form" class="w-full inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-3 bg-dark-slate text-on-dark-slate rounded-md font-label text-label-lg transition-colors duration-state-change ease-state-change hover:bg-light-on-secondary-container focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-dark-slate active:bg-light-on-secondary-container">
+              <span data-design-text-token="label-lg">Masuk Dashboard</span>
+            </button>
+          </footer>
+        </article>
+
+      </section>
+
+    </main>
+  </div>
+
+  <script>
+    (function () {
+      var toggleBtn = document.getElementById('toggle-password');
+      var passwordInput = document.getElementById('admin-password');
+      var toggleIcon = document.getElementById('toggle-password-icon');
+
+      if (toggleBtn && passwordInput && toggleIcon) {
+        toggleBtn.addEventListener('click', function () {
+          var isMasked = passwordInput.type === 'password';
+          passwordInput.type = isMasked ? 'text' : 'password';
+          toggleIcon.textContent = isMasked ? 'visibility_off' : 'visibility';
+          toggleBtn.setAttribute('aria-label', isMasked ? 'Sembunyikan password admin' : 'Tampilkan password admin');
+        });
+      }
+
+      var forms = document.querySelectorAll('form');
+      forms.forEach(function (form) {
+        form.addEventListener('submit', function (e) {
+          e.preventDefault();
+        });
+      });
+    })();
+  </script>
+
+
+
+</body></html>

@@ -1,0 +1,346 @@
+<!DOCTYPE html><html lang="id"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dashboard Pembuat Soal </title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#2563EB',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#DBEAFE',
+        'on-primary-container': '#1E40AF',
+        'secondary': '#495C95',
+        'on-secondary': '#FFFFFF',
+        'success': '#166534',
+        'on-success': '#FFFFFF',
+        'success-container': '#DCFCE7',
+        'on-success-container': '#166534',
+        'success-border': '#86EFAC',
+        'error': '#DC2626',
+        'on-error': '#FFFFFF',
+        'error-container': '#FEE2E2',
+        'on-error-container': '#B91C1C',
+        'background': '#F3F4F6',
+        'on-background': '#111827',
+        'surface': '#FFFFFF',
+        'on-surface': '#111827',
+        'surface-container-low': '#F9FAFB',
+        'surface-container': '#F3F4F6',
+        'surface-container-high': '#E5E7EB',
+        'on-surface-variant': '#4B5563',
+        'outline': '#6B7280',
+        'outline-variant': '#D1D5DB',
+      },
+      borderRadius: {
+        'sm': '2px',
+        'DEFAULT': '4px',
+        'md': '6px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-grid': '20px',
+        'gutter-xl': '24px',
+        'page-margin': '20px',
+      },
+      fontFamily: {
+        'headline': ['"Red Hat Text"', 'sans-serif'],
+        'title': ['"Red Hat Text"', 'sans-serif'],
+        'body': ['"PT Sans"', 'sans-serif'],
+        'label': ['"PT Sans"', 'sans-serif'],
+        'code': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'headline-lg': ['20px', { lineHeight: '28px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'headline-md': ['16px', { lineHeight: '24px', letterSpacing: '-0.1px', fontWeight: '700' }],
+        'title-sm': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '700' }],
+        'label-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '700' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '700' }],
+        'code-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Red+Hat+Text:wght@600;700&amp;family=PT+Sans:wght@400;700&amp;family=Source+Code+Pro:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-background text-on-background font-body antialiased">
+  <div class="min-h-[1024px] bg-background flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Top Navigation Bar -->
+    <header class="bg-surface border-b border-outline-variant px-page-margin py-gutter-md flex items-center justify-between gap-gutter-lg">
+      <h1 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-on-surface text-balance">
+        Dashboard Pembuat Soal
+      </h1>
+
+      <nav class="flex items-center gap-gutter-md" aria-label="Navigasi utama">
+        <!-- COMPONENT: button-secondary -->
+        <button data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-sm bg-surface text-primary border border-primary rounded font-label text-label-md transition-colors duration-state-change ease-state-change hover:bg-primary-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-1 cursor-pointer">
+          <span data-design-text-token="label-md">Rekap Nilai</span>
+        </button>
+
+        <!-- COMPONENT: button-destructive-outline -->
+        <button data-component-id="button-destructive-outline" data-component-type="button" data-component-variant="destructive" type="button" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-sm bg-surface text-error border border-error rounded font-label text-label-md transition-colors duration-state-change ease-state-change hover:bg-error-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-error focus-visible:ring-offset-1 cursor-pointer">
+          <span data-design-text-token="label-md">Keluar</span>
+        </button>
+      </nav>
+    </header>
+
+    <!-- Main Two-Column Content Area (45% / 55%, 20px gap) -->
+    <main class="flex-1 p-page-margin grid grid-cols-1 lg:grid-cols-[9fr_11fr] gap-gutter-grid items-stretch">
+
+      <!-- Left Panel (45%): Tambah Soal Baru -->
+      <!-- COMPONENT: card-outlined -->
+      <section data-component-id="card-outlined" data-component-type="card" data-component-variant="outlined" aria-labelledby="heading-tambah-soal" class="bg-surface border border-outline-variant rounded flex flex-col">
+        <header class="px-gutter-xl py-gutter-lg border-b border-outline-variant bg-surface-container-low">
+          <h2 id="heading-tambah-soal" data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">
+            Tambah Soal Baru
+          </h2>
+        </header>
+
+        <form id="question-form" class="p-gutter-xl flex-1 flex flex-col gap-gutter-md">
+          <!-- COMPONENT: input-field-textarea -->
+          <label data-component-id="input-field-textarea" data-component-type="input-field" data-component-variant="textarea" class="flex flex-col gap-gutter-xs">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface">Pertanyaan</span>
+            <textarea id="input-pertanyaan" rows="4" required placeholder="Tulis pertanyaan pemrograman di sini..." class="w-full px-gutter-md py-gutter-sm bg-surface text-on-surface border border-outline-variant rounded font-body text-body-md placeholder:text-outline focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary transition-colors duration-state-change ease-state-change resize-y"></textarea>
+          </label>
+
+          <!-- COMPONENT: input-field-text (Pilihan A) -->
+          <label data-component-id="input-field-text" data-component-type="input-field" data-component-variant="text" class="flex flex-col gap-gutter-xs">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface">Pilihan A</span>
+            <input id="input-pilihan-a" type="text" required placeholder="Masukkan pilihan jawaban A..." class="w-full px-gutter-md py-gutter-sm bg-surface text-on-surface border border-outline-variant rounded font-body text-body-md placeholder:text-outline focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary transition-colors duration-state-change ease-state-change">
+          </label>
+
+          <!-- COMPONENT: input-field-text (Pilihan B) -->
+          <label data-component-id="input-field-text" data-component-type="input-field" data-component-variant="text" class="flex flex-col gap-gutter-xs">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface">Pilihan B</span>
+            <input id="input-pilihan-b" type="text" required placeholder="Masukkan pilihan jawaban B..." class="w-full px-gutter-md py-gutter-sm bg-surface text-on-surface border border-outline-variant rounded font-body text-body-md placeholder:text-outline focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary transition-colors duration-state-change ease-state-change">
+          </label>
+
+          <!-- COMPONENT: input-field-text (Pilihan C) -->
+          <label data-component-id="input-field-text" data-component-type="input-field" data-component-variant="text" class="flex flex-col gap-gutter-xs">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface">Pilihan C</span>
+            <input id="input-pilihan-c" type="text" required placeholder="Masukkan pilihan jawaban C..." class="w-full px-gutter-md py-gutter-sm bg-surface text-on-surface border border-outline-variant rounded font-body text-body-md placeholder:text-outline focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary transition-colors duration-state-change ease-state-change">
+          </label>
+
+          <!-- COMPONENT: input-field-text (Pilihan D) -->
+          <label data-component-id="input-field-text" data-component-type="input-field" data-component-variant="text" class="flex flex-col gap-gutter-xs">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface">Pilihan D</span>
+            <input id="input-pilihan-d" type="text" required placeholder="Masukkan pilihan jawaban D..." class="w-full px-gutter-md py-gutter-sm bg-surface text-on-surface border border-outline-variant rounded font-body text-body-md placeholder:text-outline focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary transition-colors duration-state-change ease-state-change">
+          </label>
+
+          <!-- COMPONENT: input-field-radio-group -->
+          <div data-component-id="input-field-radio-group" data-component-type="input-field" data-component-variant="radio-group" class="flex flex-wrap items-center gap-gutter-lg py-gutter-xs">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface">Kunci Jawaban:</span>
+            <div class="flex items-center gap-gutter-lg" role="radiogroup" aria-label="Kunci Jawaban">
+              <label class="inline-flex items-center gap-gutter-sm cursor-pointer">
+                <input type="radio" name="kunci_jawaban" value="A" class="w-4 h-4 text-primary border-outline focus:ring-primary">
+                <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface">A</span>
+              </label>
+              <label class="inline-flex items-center gap-gutter-sm cursor-pointer">
+                <input type="radio" name="kunci_jawaban" value="B" checked class="w-4 h-4 text-primary border-outline focus:ring-primary">
+                <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface">B</span>
+              </label>
+              <label class="inline-flex items-center gap-gutter-sm cursor-pointer">
+                <input type="radio" name="kunci_jawaban" value="C" class="w-4 h-4 text-primary border-outline focus:ring-primary">
+                <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface">C</span>
+              </label>
+              <label class="inline-flex items-center gap-gutter-sm cursor-pointer">
+                <input type="radio" name="kunci_jawaban" value="D" class="w-4 h-4 text-primary border-outline focus:ring-primary">
+                <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface">D</span>
+              </label>
+            </div>
+          </div>
+
+          <div class="pt-gutter-sm mt-auto">
+            <!-- COMPONENT: button-primary -->
+            <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="submit" class="w-full inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-sm bg-primary text-on-primary border border-primary rounded font-label text-label-lg transition-colors duration-state-change ease-state-change hover:bg-on-primary-container hover:border-on-primary-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-1 cursor-pointer">
+              <span data-design-text-token="label-lg"> Simpan Soal</span>
+            </button>
+          </div>
+        </form>
+      </section>
+
+      <!-- Right Panel (55%): Daftar Bank Soal Tersimpan -->
+      <!-- COMPONENT: card-outlined -->
+      <section data-component-id="card-outlined" data-component-type="card" data-component-variant="outlined" aria-labelledby="heading-bank-soal" class="bg-surface border border-outline-variant rounded flex flex-col">
+        <header class="px-gutter-xl py-gutter-lg border-b border-outline-variant bg-surface-container-low">
+          <h2 id="heading-bank-soal" data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface tabular-nums">
+            Daftar Bank Soal Tersimpan (Total: <span id="total-soal-count">3</span> Soal)
+          </h2>
+        </header>
+
+        <div class="p-gutter-xl flex-1 flex flex-col">
+          <!-- COMPONENT: table-standard -->
+          <div data-component-id="table-standard" data-component-type="table" data-component-variant="standard" class="w-full overflow-x-auto border border-outline-variant rounded bg-surface">
+            <table class="w-full border-collapse text-left">
+              <thead>
+                <tr class="bg-surface-container-low border-b border-outline-variant">
+                  <th scope="col" class="px-gutter-md py-gutter-md font-label text-label-md text-on-surface-variant w-12 text-center border-r border-outline-variant">
+                    <span data-design-text-token="label-md">No</span>
+                  </th>
+                  <th scope="col" class="px-gutter-md py-gutter-md font-label text-label-md text-on-surface-variant border-r border-outline-variant">
+                    <span data-design-text-token="label-md">Pertanyaan</span>
+                  </th>
+                  <th scope="col" class="px-gutter-md py-gutter-md font-label text-label-md text-on-surface-variant w-20 text-center border-r border-outline-variant">
+                    <span data-design-text-token="label-md">Kunci</span>
+                  </th>
+                  <th scope="col" class="px-gutter-md py-gutter-md font-label text-label-md text-on-surface-variant w-24 text-center">
+                    <span data-design-text-token="label-md">Aksi</span>
+                  </th>
+                </tr>
+              </thead>
+              <tbody id="question-table-body" class="divide-y divide-outline-variant">
+                <tr class="hover:bg-surface-container-low transition-colors duration-state-change ease-state-change">
+                  <td class="px-gutter-md py-gutter-md font-body text-body-md text-on-surface text-center tabular-nums border-r border-outline-variant align-top">
+                    <span data-design-text-token="body-md">1</span>
+                  </td>
+                  <td class="px-gutter-md py-gutter-md font-body text-body-md text-on-surface border-r border-outline-variant align-top">
+                    <p data-design-text-token="body-md" class="text-pretty">Manakah tipe data di C++ yang digunakan untuk menyimpan bilangan bulat bertanda berukuran 32-bit?</p>
+                  </td>
+                  <td class="px-gutter-md py-gutter-md text-center border-r border-outline-variant align-top">
+                    <!-- COMPONENT: badge-success -->
+                    <span data-component-id="badge-success" data-component-type="badge" data-component-variant="success" role="status" class="inline-flex items-center justify-center min-w-[28px] px-gutter-md py-gutter-xs bg-success-container text-on-success-container border border-success-border rounded-full font-label text-label-sm">
+                      <span data-design-text-token="label-sm">B</span>
+                    </span>
+                  </td>
+                  <td class="px-gutter-md py-gutter-md text-center align-top">
+                    <!-- COMPONENT: button-destructive-compact -->
+                    <button data-component-id="button-destructive-compact" data-component-type="button" data-component-variant="destructive" type="button" onclick="deleteRow(this)" class="inline-flex items-center justify-center px-gutter-md py-gutter-xs bg-error text-on-error border border-error rounded-sm font-label text-label-sm transition-colors duration-state-change ease-state-change hover:bg-on-error-container hover:border-on-error-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-error focus-visible:ring-offset-1 cursor-pointer">
+                      <span data-design-text-token="label-sm">Hapus</span>
+                    </button>
+                  </td>
+                </tr>
+
+                <tr class="hover:bg-surface-container-low transition-colors duration-state-change ease-state-change">
+                  <td class="px-gutter-md py-gutter-md font-body text-body-md text-on-surface text-center tabular-nums border-r border-outline-variant align-top">
+                    <span data-design-text-token="body-md">2</span>
+                  </td>
+                  <td class="px-gutter-md py-gutter-md font-body text-body-md text-on-surface border-r border-outline-variant align-top">
+                    <p data-design-text-token="body-md" class="text-pretty">Apa fungsi utama dari kata kunci <code class="font-code text-code-sm bg-surface-container px-gutter-xs rounded-sm">virtual</code> pada deklarasi method di dalam class C++?</p>
+                  </td>
+                  <td class="px-gutter-md py-gutter-md text-center border-r border-outline-variant align-top">
+                    <!-- COMPONENT: badge-success -->
+                    <span data-component-id="badge-success" data-component-type="badge" data-component-variant="success" role="status" class="inline-flex items-center justify-center min-w-[28px] px-gutter-md py-gutter-xs bg-success-container text-on-success-container border border-success-border rounded-full font-label text-label-sm">
+                      <span data-design-text-token="label-sm">C</span>
+                    </span>
+                  </td>
+                  <td class="px-gutter-md py-gutter-md text-center align-top">
+                    <!-- COMPONENT: button-destructive-compact -->
+                    <button data-component-id="button-destructive-compact" data-component-type="button" data-component-variant="destructive" type="button" onclick="deleteRow(this)" class="inline-flex items-center justify-center px-gutter-md py-gutter-xs bg-error text-on-error border border-error rounded-sm font-label text-label-sm transition-colors duration-state-change ease-state-change hover:bg-on-error-container hover:border-on-error-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-error focus-visible:ring-offset-1 cursor-pointer">
+                      <span data-design-text-token="label-sm">Hapus</span>
+                    </button>
+                  </td>
+                </tr>
+
+                <tr class="hover:bg-surface-container-low transition-colors duration-state-change ease-state-change">
+                  <td class="px-gutter-md py-gutter-md font-body text-body-md text-on-surface text-center tabular-nums border-r border-outline-variant align-top">
+                    <span data-design-text-token="body-md">3</span>
+                  </td>
+                  <td class="px-gutter-md py-gutter-md font-body text-body-md text-on-surface border-r border-outline-variant align-top">
+                    <p data-design-text-token="body-md" class="text-pretty">Struktur data manakah yang bekerja berdasarkan prinsip LIFO (Last In, First Out)?</p>
+                  </td>
+                  <td class="px-gutter-md py-gutter-md text-center border-r border-outline-variant align-top">
+                    <!-- COMPONENT: badge-success -->
+                    <span data-component-id="badge-success" data-component-type="badge" data-component-variant="success" role="status" class="inline-flex items-center justify-center min-w-[28px] px-gutter-md py-gutter-xs bg-success-container text-on-success-container border border-success-border rounded-full font-label text-label-sm">
+                      <span data-design-text-token="label-sm">D</span>
+                    </span>
+                  </td>
+                  <td class="px-gutter-md py-gutter-md text-center align-top">
+                    <!-- COMPONENT: button-destructive-compact -->
+                    <button data-component-id="button-destructive-compact" data-component-type="button" data-component-variant="destructive" type="button" onclick="deleteRow(this)" class="inline-flex items-center justify-center px-gutter-md py-gutter-xs bg-error text-on-error border border-error rounded-sm font-label text-label-sm transition-colors duration-state-change ease-state-change hover:bg-on-error-container hover:border-on-error-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-error focus-visible:ring-offset-1 cursor-pointer">
+                      <span data-design-text-token="label-sm">Hapus</span>
+                    </button>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <script>
+    (function () {
+      const form = document.getElementById('question-form');
+      const tbody = document.getElementById('question-table-body');
+      const totalCountEl = document.getElementById('total-soal-count');
+
+      function updateRowNumbersAndCount() {
+        const rows = tbody.querySelectorAll('tr');
+        rows.forEach(function (row, idx) {
+          const numSpan = row.querySelector('td:first-child span');
+          if (numSpan) numSpan.textContent = String(idx + 1);
+        });
+        totalCountEl.textContent = String(rows.length);
+      }
+
+      window.deleteRow = function (btn) {
+        const row = btn.closest('tr');
+        if (row) {
+          row.remove();
+          updateRowNumbersAndCount();
+        }
+      };
+
+      form.addEventListener('submit', function (e) {
+        e.preventDefault();
+        const pertanyaan = document.getElementById('input-pertanyaan').value.trim();
+        const selectedRadio = form.querySelector('input[name="kunci_jawaban"]:checked');
+        const kunci = selectedRadio ? selectedRadio.value : 'B';
+
+        if (!pertanyaan) return;
+
+        const tr = document.createElement('tr');
+        tr.className = 'hover:bg-surface-container-low transition-colors duration-state-change ease-state-change';
+        tr.innerHTML =
+          '<td class="px-gutter-md py-gutter-md font-body text-body-md text-on-surface text-center tabular-nums border-r border-outline-variant align-top">' +
+          '<span data-design-text-token="body-md"></span></td>' +
+          '<td class="px-gutter-md py-gutter-md font-body text-body-md text-on-surface border-r border-outline-variant align-top">' +
+          '<p data-design-text-token="body-md" class="text-pretty"></p></td>' +
+          '<td class="px-gutter-md py-gutter-md text-center border-r border-outline-variant align-top">' +
+          '<span data-component-id="badge-success" data-component-type="badge" data-component-variant="success" role="status" class="inline-flex items-center justify-center min-w-[28px] px-gutter-md py-gutter-xs bg-success-container text-on-success-container border border-success-border rounded-full font-label text-label-sm">' +
+          '<span data-design-text-token="label-sm"></span></span></td>' +
+          '<td class="px-gutter-md py-gutter-md text-center align-top">' +
+          '<button data-component-id="button-destructive-compact" data-component-type="button" data-component-variant="destructive" type="button" onclick="deleteRow(this)" class="inline-flex items-center justify-center px-gutter-md py-gutter-xs bg-error text-on-error border border-error rounded-sm font-label text-label-sm transition-colors duration-state-change ease-state-change hover:bg-on-error-container hover:border-on-error-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-error focus-visible:ring-offset-1 cursor-pointer">' +
+          '<span data-design-text-token="label-sm">Hapus</span></button></td>';
+
+        tr.querySelector('td:nth-child(2) p').textContent = pertanyaan;
+        tr.querySelector('td:nth-child(3) span span').textContent = kunci;
+        tbody.appendChild(tr);
+
+        updateRowNumbersAndCount();
+        form.reset();
+        const defaultRadio = form.querySelector('input[name="kunci_jawaban"][value="B"]');
+        if (defaultRadio) defaultRadio.checked = true;
+      });
+    })();
+  </script>
+
+
+</body></html>
