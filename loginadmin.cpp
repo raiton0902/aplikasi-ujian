@@ -1,4 +1,4 @@
-#include "AdminLoginWidget.h"
+#include "loginadmin.h"
 
 #include <QFrame>
 #include <QHBoxLayout>
