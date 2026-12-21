@@ -14,10 +14,10 @@ add_executable(aplikasi_ujian
     IdentitasWidget.h
     UjianWidget.h
     HasilWidget.h
-    loginadmin.h
-    loginadmin.cpp
-    admindashboard.h
-    admindashboard.cpp
+    AdminLoginWidget.h
+    AdminLoginWidget.cpp
+    AdminDashboardWidget.h
+    AdminDashboardWidget.cpp
 )
 
 target_link_libraries(aplikasi_ujian PRIVATE Qt6::Widgets)
