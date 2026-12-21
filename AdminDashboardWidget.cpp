@@ -1,4 +1,4 @@
-#include "admindashboardWigdet.h"
+#include "AdminDashboardWigdet.h"
 
 #include <QButtonGroup>
 #include <QFormLayout>
