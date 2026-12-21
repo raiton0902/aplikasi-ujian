@@ -1,4 +1,4 @@
-#include "admindashboard.h"
+#include "admindashboardWigdet.h"
 
 #include <QButtonGroup>
 #include <QFormLayout>
@@ -31,7 +31,7 @@ AdminDashboardWidget::AdminDashboardWidget(Kuis *kuis, QWidget *parent)
     header->addStretch();
     header->addWidget(btnKeluar);
 
-    auto *grupTambah = new QGroupBox("Tambah Soal Baru");
+    auto *grupTambah = new QGroupBox("Tambah Soal Baru"); // Tambah Soal Baru 
     auto *form = new QFormLayout(grupTambah);
 
     m_editPertanyaan = new QPlainTextEdit;
@@ -50,7 +50,7 @@ AdminDashboardWidget::AdminDashboardWidget(Kuis *kuis, QWidget *parent)
     auto *barisKunci = new QHBoxLayout;
     for (int i = 0; i < 4; ++i) {
         auto *rb = new QRadioButton(QString(QChar::fromLatin1(char('A' + i))));
-        m_grupKunci->addButton(rb, i);          // id 0..3 = A..D
+        m_grupKunci->addButton(rb, i);          
         barisKunci->addWidget(rb);
     }
     m_grupKunci->button(0)->setChecked(true);
@@ -65,7 +65,7 @@ AdminDashboardWidget::AdminDashboardWidget(Kuis *kuis, QWidget *parent)
     connect(m_btnSimpan, &QPushButton::clicked, this, &AdminDashboardWidget::onSimpanClicked);
     form->addRow(m_btnSimpan);
 
-    auto *grupDaftar = new QGroupBox("Daftar Soal");
+    auto *grupDaftar = new QGroupBox("Daftar Soal"); // Daftar Soal
     auto *isiDaftar = new QVBoxLayout(grupDaftar);
 
     m_lblJumlah = new QLabel;
@@ -100,7 +100,7 @@ AdminDashboardWidget::AdminDashboardWidget(Kuis *kuis, QWidget *parent)
     refreshTabel();
 }
 
-void AdminDashboardWidget::refreshTabel()
+void AdminDashboardWidget::refreshTabel() // refres tabel daftar soal
 {
     const int total = m_kuis->getTotalSoal();
     m_tabel->setRowCount(total);
@@ -114,9 +114,10 @@ void AdminDashboardWidget::refreshTabel()
     m_lblJumlah->setText(QString("Total: %1 soal").arg(total));
 }
 
-void AdminDashboardWidget::onSimpanClicked()
+void AdminDashboardWidget::onSimpanClicked() // nyimpan soal baru dari form
 {
     QString pertanyaan = m_editPertanyaan->toPlainText().trimmed();
+    // soal.txt nyimpan satu soal perbaris
     pertanyaan.replace(QLatin1Char('\n'), QLatin1Char(' ')).replace(QLatin1Char('\r'), QLatin1Char(' '));
 
     bool lengkap = !pertanyaan.isEmpty();
@@ -139,21 +140,21 @@ void AdminDashboardWidget::onSimpanClicked()
                              "Karakter | tidak boleh dipakai di pertanyaan maupun pilihan jawaban.");
         return;
     }
-
+    
     Soal baru;
     baru.pertanyaan = pertanyaan.toStdString();
     for (int i = 0; i < 4; ++i)
         baru.opsi[i] = m_editOpsi[i]->text().trimmed().toStdString();
     baru.kunciJwbn = char('A' + m_grupKunci->checkedId());
 
-    m_kuis->tambahSoal(baru);       
+    m_kuis->tambahSoal(baru); // otomatis tersimpan ke soal.txt
 
     kosongkanForm();
     refreshTabel();
     QMessageBox::information(this, "Berhasil", "Soal baru berhasil disimpan.");
 }
 
-void AdminDashboardWidget::onHapusClicked()
+void AdminDashboardWidget::onHapusClicked() // menghapus soal yang dipilih di tabel.
 {
     const int baris = m_tabel->currentRow();
     if (baris < 0) {
@@ -167,11 +168,11 @@ void AdminDashboardWidget::onHapusClicked()
     if (jawab != QMessageBox::Yes)
         return;
 
-    m_kuis->hapusSoal(baris);       
+    m_kuis->hapusSoal(baris);   // otomatis memperbarui soal.txt    
     refreshTabel();
 }
 
-void AdminDashboardWidget::kosongkanForm()
+void AdminDashboardWidget::kosongkanForm() // untuk mengosongkan pertanyaan dan pilihan 
 {
     m_editPertanyaan->clear();
     for (int i = 0; i < 4; ++i)
