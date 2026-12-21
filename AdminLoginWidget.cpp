@@ -1,4 +1,4 @@
-#include "loginadmin.h"
+#include "AdminLoginWidget.h"
 
 #include <QFrame>
 #include <QHBoxLayout>
@@ -41,7 +41,7 @@ AdminLoginWidget::AdminLoginWidget(Kuis *kuis, QWidget *parent)
         "QPushButton { background:#1E293B; color:white; border-radius:4px; font-weight:bold; }"
         "QPushButton:hover { background:#334155; }");
 
-    auto *kartu = new QFrame;
+    auto *kartu = new QFrame; // kartu putih di tengah
     kartu->setObjectName("kartu");
     kartu->setMaximumWidth(420);
     kartu->setStyleSheet("#kartu { background:white; border:1px solid #D1D5DB; border-radius:6px; }");
@@ -74,7 +74,7 @@ AdminLoginWidget::AdminLoginWidget(Kuis *kuis, QWidget *parent)
     connect(m_btnToggle,    &QPushButton::clicked,       this, &AdminLoginWidget::onTogglePassword);
 }
 
-void AdminLoginWidget::onMasukClicked()
+void AdminLoginWidget::onMasukClicked()// memeriksa password yang diketik admin
 {
     const std::string input = m_editPassword->text().toStdString();
 
@@ -89,14 +89,14 @@ void AdminLoginWidget::onMasukClicked()
     }
 }
 
-void AdminLoginWidget::onTogglePassword()
+void AdminLoginWidget::onTogglePassword() // bergantian menampilkan atau menyembunyikan password.
 {
     const bool tersembunyi = (m_editPassword->echoMode() == QLineEdit::Password);
     m_editPassword->setEchoMode(tersembunyi ? QLineEdit::Normal : QLineEdit::Password);
     m_btnToggle->setText(tersembunyi ? "Sembunyikan" : "Tampilkan");
 }
 
-void AdminLoginWidget::kosongkan()
+void AdminLoginWidget::kosongkan() // mengembalikan halaman ke kondisi awal password kosong, tersembunyi, tanpa pesan error
 {
     m_editPassword->clear();
     m_editPassword->setEchoMode(QLineEdit::Password);
