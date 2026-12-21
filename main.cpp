@@ -8,8 +8,8 @@
 #include "IdentitasWidget.h"
 #include "UjianWidget.h"
 #include "HasilWidget.h"
-#include "loginadmin.h"
-#include "admindashboard.h"
+#include "AdminLoginWidget.h"
+#include "AdminDashboardWidget.h"
 
 int main(int argc, char *argv[])
 {
