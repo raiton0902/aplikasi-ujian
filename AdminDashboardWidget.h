@@ -15,7 +15,7 @@ class AdminDashboardWidget : public QWidget {
     Q_OBJECT
 public:
     explicit AdminDashboardWidget(Kuis *kuis, QWidget *parent = nullptr);
-    void refreshTabel();            
+    void refreshTabel();  // Membaca ulang semua soal dari Kuis           
 
 signals:
     void keluar();                  
@@ -26,14 +26,14 @@ private slots:
 private:
     void kosongkanForm();
 
-    Kuis           *m_kuis;
-    QPlainTextEdit *m_editPertanyaan;
-    QLineEdit      *m_editOpsi[4];
-    QButtonGroup   *m_grupKunci;
-    QPushButton    *m_btnSimpan;
-    QLabel         *m_lblJumlah;
-    QTableWidget   *m_tabel;
-    QPushButton    *m_btnHapus;
+    Kuis           *m_kuis; // objek backend untuk tambah/hapus/baca soal
+    QPlainTextEdit *m_editPertanyaan; // kolom pertanyaan
+    QLineEdit      *m_editOpsi[4]; // kolom pilihan
+    QButtonGroup   *m_grupKunci; // tombol kunci
+    QPushButton    *m_btnSimpan; // tombol simpan soal baru
+    QLabel         *m_lblJumlah; // tulisan "Total: N soal"
+    QTableWidget   *m_tabel; // daftar soal
+    QPushButton    *m_btnHapus; // apus soal
 };
 
 #endif 
