@@ -11,14 +11,14 @@ win32 {
 
 SOURCES += \
     main.cpp \
-    loginadmin.cpp \
-    admindashboard.cpp
+    AdminLoginWidget.cpp \
+    AdminDashboardWidget.cpp
 
 HEADERS += \
-    admindashboard.h \
+    AdminDashboardWidget.h \
     HasilWidget.h \
     IdentitasWidget.h \
     kuis.h \
-    loginadmin.h \
+    AdminLoginWidget.h \
     soal.h \
     UjianWidget.h
